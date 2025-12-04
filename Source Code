@@ -1,0 +1,34 @@
+import time
+
+print("=== SIMPLE SMART WATER REMINDER ===")
+
+name = input("Enter your name: ")
+weight = float(input("Enter your weight (kg): "))
+temperature = float(input("Enter today's temperature (°C): "))
+activity = int(input("Enter activity level (1-Low, 2-Medium, 3-High): "))
+
+# Basic water intake formula
+water = weight * 35  # ml per day
+
+if temperature > 30:
+    water += 300
+elif temperature > 25:
+    water += 150
+
+if activity == 2:
+    water += 200
+elif activity == 3:
+    water += 400
+
+print(f"\n{name}, you should drink about {water/1000:.2f} liters of water today.")
+
+interval = int(input("\nEnter reminder time (in minutes): "))
+
+print("\nWater Reminder Started! Press CTRL+C to stop.")
+
+try:
+    while True:
+        print("\n💧 Please drink some water!")
+        time.sleep(interval * 60)
+except KeyboardInterrupt:
+    print("\nReminder stopped. Stay hydrated!")
